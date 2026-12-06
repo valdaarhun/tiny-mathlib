@@ -1,3 +1,4 @@
 build/
 libtinymath.so
-
+test/convolution
+test/xor_feedforward_test
