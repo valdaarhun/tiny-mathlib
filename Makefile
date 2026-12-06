@@ -14,14 +14,15 @@ CFLAGS := -Wall -MMD -MP -fPIC $(INC_FLAG)
 TEST_DIR := ./test
 TEST_SRC := $(shell find $(TEST_DIR) -name "*.c")
 TEST_BIN := $(TEST_SRC:$(TEST_DIR)/%.c=$(TEST_DIR)/%)
-TEST_DEP_SRC := $(shell find $(SRC_DIR) -name "*.c" ! -name "main.c")
 TEST_CFLAGS := -Wall $(INC_FLAG)
+TEST_LFLAGS := -Wl,-rpath=$(TMP_DIR) -L $(TMP_DIR) -ltinymath
 
 .PHONY: all
 all: $(LIB)
 
 $(LIB): $(OBJ)
 	$(CC) $(CFLAGS) -shared -o $@ $^
+	$(MAKE) install
 
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
 	mkdir -p $(dir $@)
@@ -39,9 +40,9 @@ clean:
 	$(RM) -r $(BUILD_DIR)
 
 .PHONY: test
-test: $(TEST_BIN)
+test: $(LIB) $(TEST_BIN)
 
-$(TEST_DIR)/%: $(TEST_DIR)/%.c $(TEST_DEP_SRC)
-	$(CC) $(TEST_CFLAGS) -o $@ $^
+$(TEST_DIR)/%: $(TEST_DIR)/%.c
+	$(CC) $(TEST_CFLAGS) -o $@ $^ $(TEST_LFLAGS)
 
 -include $(DEP)
