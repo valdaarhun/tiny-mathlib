@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <stdint.h>
 
-#include "tensor.h"
+#include "linalg/tensor.h"
 
 int main() {
     double vec_a[] = {3, 1, 4};

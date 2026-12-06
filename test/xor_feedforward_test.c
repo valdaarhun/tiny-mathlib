@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <stdint.h>
 
-#include "matrix.h"
-#include "tensor.h"
+#include "linalg/matrix.h"
+#include "linalg/tensor.h"
 
 int main() {
     double input[] = {0, 0, 0, 1, 1, 0, 1, 1};
